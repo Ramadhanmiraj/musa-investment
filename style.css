@@ -1,0 +1,1260 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+/* heads titles styling */
+
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 650;
+  color: #bbb7b7; 
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: #020202; 
+  border-radius: 2px;
+}
+
+ /* header n navigation bar styling*/
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+      z-index: 1000;
+      border-bottom: 1px solid white;
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-left a, .nav-right a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      transition: 0.3s;
+    }
+
+    .nav-left a:hover, .nav-right a:hover {
+      background-color: #1a1a1a;
+      color: #ccc;
+      border-style: none;
+    }
+
+    .logo-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      
+    }
+
+    .logo-center img {
+      height: 50px;
+      border-radius: 50px;
+    }
+
+    .company-name {
+      color: white;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .company-name .top {
+      font-size: 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: white;
+      margin: 3px 0;
+      transition: 0.4s;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: black;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 200px;
+      border-right: 1px solid white;
+      padding: 20px 10px;
+    }
+
+    .mobile-nav a {
+      padding: 10px;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-nav a:hover {
+      background-color: #1a1a1a;
+    }
+.hero {
+  position: relative;
+  width: 100%;
+  height: 400px; /* Adjust height as needed */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-text {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  transform: translate(-50%, -50%);
+  color: #222;
+  background: rgba(255,255,255,0.8);
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  z-index: 2;
+}
+
+/* ============ ABOUT US SECTION STYLING ============ */
+.about-section {
+  display: flex;
+  gap: 32px;
+  align-items: stretch;
+  background: #000; /* Black background */
+  color: #fff; /* White text */
+  padding: 50px;
+  gap: 30px;
+  min-height: 600px; /* keeps section balanced */
+}
+
+/* LEFT SIDE (TEXT + BACKGROUND LOGOS) */
+.about-text {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+  padding: 40px 30px;
+  background: rgba(20, 20, 20, 0.6);
+  overflow: hidden;
+}
+
+/* HEADINGS */
+.about-text h2,
+.about-text h3 {
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+/* INTRO paragraphs */
+.about-text p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+/* WHY CHOOSE US LIST */
+.why-choose {
+  margin-top: 25px;
+}
+.why-choose ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
+.why-choose li {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* BACKGROUND LOGO SLIDER (Faded full cover) */
+   /* ...existing code... */
+
+/* Make .brand-slider fill the .about-text area as a background */
+.about-text {
+  position: relative;
+  background: rgba(20, 20, 20, 0.7); /* slightly darker for contrast */
+  overflow: hidden;
+}
+
+.brand-slider {
+  position: absolute;
+  inset: 0; /* covers entire .about-text */
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.brand-track {
+  display: flex;
+  align-items: center;
+  gap: 80px; /* more space between logos */
+  min-width: 300%; /* longer strip for more coverage */
+  height: 100%;
+  animation: brandMarquee 45s linear infinite;
+}
+
+.brand-track img {
+  height: 180px; /* bigger logos for background effect */
+  opacity: 0.4; /* lower opacity for readability */
+  transition: opacity 0.3s;
+}
+
+/* Ensure text is above the logos */
+.about-text > *:not(.brand-slider) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keyframes for smooth horizontal scroll */
+@keyframes brandMarquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33%); }
+}
+
+/* ...existing code... */
+
+/* RIGHT SIDE (SHOP GALLERY CARD) */
+.about-gallery {
+  flex: 1; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+.gallery-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px #888;
+}
+
+/* GALLERY SLIDER */
+.gallery-slider {
+  display: flex;
+  width: calc(100% * 6); /* 6 images */
+  animation: slideGallery 30s linear infinite; /* slower speed */
+}
+.gallery-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* ANIMATIONS */
+@keyframes slideGallery {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-500%); } /* smooth continuous scroll */
+}
+@keyframes scrollBrands {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* continuous logos scroll */
+}
+
+
+
+
+
+
+
+   /* Brands-section styling */
+.brands-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
+  background: #222;
+}
+
+.brand-card {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  width: 200px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.brand-logo {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background-color: #000;
+  padding: 10px;
+}
+
+.brand-name {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  color: white;
+}
+
+.discover-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background-color: #888;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.discover-btn:hover {
+  background-color: #ccc;
+  color: black;
+}
+
+/* General Section */
+.products {
+  background: #111;
+  padding: 60px 20px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+/* Category Card */
+.category-card {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Title Styling */
+.category-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: grey;
+  background: black;
+  padding: 10px;
+  border-radius: 8px;
+  transition: all 0.4s ease;
+}
+
+.category-title:hover {
+  background: grey;
+  color: black;
+}
+
+/* Images Layout */
+.images {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.images img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;    /* Show the whole image, not cropped */
+  border-radius: 8px;
+  background: #333;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.images img:nth-child(3) {
+  grid-column: span 2;
+  justify-self: center;
+}
+
+/* Hover Effect on Images */
+.images img:hover {
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+
+/* Last Card (centered) */
+.last-card {
+  grid-column: span 2;
+  justify-self: center;
+  width: 50%;
+}
+
+
+
+
+
+
+    /* contact-section styling */
+.contact-section {
+  background: #111;
+  color: #fff;
+  padding: 4rem 2rem;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.contact-box {
+  flex: 1;
+  min-width: 250px;
+  border-bottom: 2px solid grey;
+  padding-bottom: 1rem;
+}
+
+.contact-box h3 {
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.contact-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-box li {
+  margin-bottom: 0.8rem;
+  color: rgb(145, 142, 142);
+}
+
+.contact-box i {
+  margin-right: 0.5rem;
+  color: white;
+  padding-top: 2px;
+  
+
+}
+
+.socials li {
+  display: flex;
+  align-items: center;
+}
+
+ul.socials {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+ul.socials li a {
+  text-decoration: none;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Platform-specific colors */
+ul.socials li a:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Optional: icon color override */
+ul.socials li a i {
+  color: white;
+  font-size: 20px;
+}
+
+
+.get-touch-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.form-card,
+.map-card {
+  flex: 1;
+  min-width: 300px;
+  background: #222;
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 5px;
+}
+
+.form-card button {
+  padding: 0.8rem 1.5rem;
+  background: white;
+  border: none;
+  color: black;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.form-card button:hover {
+  background: grey;
+  color: white;
+}
+
+.map-card iframe {
+  width: 100%;
+  height: 250px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* Testimonial-section styling */
+ .testimonial-section {
+  background-color: black;
+  padding: 50px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.testimonial-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: 700px;
+  margin: auto;
+}
+
+.testimonial-card {
+  background: #222;
+  color: white;
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+  max-width: 600px;
+  width: 100%;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.testimonial-card.active {
+  opacity: 1;
+  position: relative;
+  z-index: 1;
+  transform: scale(1.05);
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 0 20px grey;
+}
+
+.testimonial-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 4px solid grey;
+}
+
+.testimonial-card h4 {
+  margin-top: 15px;
+  color: white;
+  font-weight: bold;
+}
+
+.nav-btn {
+  background: grey;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 50%;
+  transition: background 0.3s ease, color 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-btn:hover {
+  background-color: white;
+  color: black;
+}
+
+
+/* Footer Section Style*/
+.main-footer {
+  background-color: #000;
+  color: #ccc; /* unaweza badilisha kuwa white if unataka mkali */
+  padding: 20px 0;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+}
+
+.social-icons a {
+  color: #ccc;
+  font-size: 20px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* Additional footers*/
+ .branches-contact {
+  background: #111;
+  color: #ddd;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.branches-contact .container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.branch-group {
+  flex: 1;
+  min-width: 260px;
+  background: #181818;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  padding: 18px 12px 24px 12px;
+  margin: 0 10px;
+}
+
+.branch-title {
+  text-align: left;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 32px 0 10px 0;
+  color: #fff;
+  letter-spacing: 1px;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  border-bottom: 2px solid rgba(255,255,255,0.18); /* faded white line */
+}
+
+.branch-grid {
+  display: flex;
+  gap: 18px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.branch {
+  background: #222;
+  border-radius: 10px;
+  padding: 14px 10px;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.12);
+  margin-bottom: 0;
+}
+
+.branch h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.branch p {
+  font-size: 14px;
+  color: #bbb;
+  margin: 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.branch i {
+  font-size: 15px; /* Make icons smaller, similar to text */
+  color:  rgba(185, 185, 152, 0.877);
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Responsive: stack cards on small screens */
+@media (max-width: 900px) {
+  .branch-grid {
+    justify-content: flex-start;
+  }
+}
+
+/*  chatbot styling*/
+    /* Chat button styling */
+#chat-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+#chat-button {
+  background-color: #1b1b1b;
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+/* Chat popup styling */
+#chat-popup {
+  display: none;
+  width: 300px;
+  height: 400px;
+  background: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  background-color: #171718;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.chat-input button {
+  padding: 8px 12px;
+  margin-left: 5px;
+  background: #1b1b1b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.bot-msg, .user-msg {
+  background: #f1f1f1;
+  padding: 8px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.user-msg {
+  background: #d1ffd1;
+  align-self: flex-end;
+}
+
+.close-btn {
+  cursor: pointer;
+}
+
+/*FIXES TO BE COVERED*/
+/* ======== PASTE THESE OVERRIDES AT THE BOTTOM OF YOUR about.css ======== */
+
+/* 1) Make text panel slightly lighter so logos can show through */
+.about-text {
+  position: relative;
+  background: rgba(20, 20, 20, 0.6);
+}
+
+/* 2) STACKING FIX: keep logos as a full-cover layer behind text */
+.brand-slider {
+  position: absolute !important;
+  inset: 0;                   /* top/right/bottom/left: 0 */
+  z-index: 1;                 /* behind text */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* IMPORTANT: exclude the brand layer from the generic child rule */
+.about-text > *:not(.brand-slider) {
+  position: relative;
+  z-index: 2;                 /* text above logos */
+}
+
+/* 3) Logos styling: brighter + blended so they’re visible on black */
+.brand-track {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-width: 200%;            /* ensures long strip for marquee */
+  animation: brandMarquee 45s linear infinite; /* slower, continuous */
+}
+.brand-track img {
+  height: 110px;
+  opacity: 0.22;
+  transition: opacity 0.3s;
+}
+
+/* 4) Continuous marquee for logos */
+@keyframes brandMarquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 5) Shop slider: a bit slower to match left side */
+.gallery-slider {
+  animation: slideGallery 35s linear infinite;
+}
+
+
+
+
+
+
+/*  media quirie styling*/
+
+      /* nav bar and header quities*/
+
+    @media (max-width: 768px) {
+      .nav-left, .nav-right {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .mobile-nav {
+        display: flex;
+      }
+    }
+
+
+    
+    /* Footer media quiries*/
+    @media (max-width: 600px) {
+  .social-icons {
+    gap: 15px;
+  }
+
+  .social-icons a {
+    font-size: 18px;
+  }
+   }
+   /* ======= GLOBAL MEDIA QUERIES FOR RESPONSIVENESS ======= */
+
+/* 1. Header & Navbar */
+@media (max-width: 900px) {
+  header {
+    padding: 8px 10px;
+  }
+  .logo-center img {
+    height: 36px;
+  }
+  .company-name .top {
+    font-size: 13px;
+  }
+  .company-name .bottom {
+    font-size: 11px;
+  }
+}
+
+/* 2. Hero Section */
+@media (max-width: 900px) {
+  .hero {
+    height: 45vh;
+    margin-top: 60px;
+  }
+  .hero-text {
+    font-size: 1.3rem;
+    padding: 0 10px;
+  }
+  .slide-container {
+    width: 100vw;
+  }
+  .slide {
+    min-width: 100vw;
+    height: 100%;
+  }
+}
+
+/* 3. About Us Section */
+@media (max-width: 900px) {
+  .about-section {
+    flex-direction: column;
+    padding: 30px 10px;
+    gap: 18px;
+    min-height: 400px;
+  }
+  .about-text, .about-gallery {
+    padding: 18px 8px;
+  }
+  .brand-track img {
+    height: 60px;
+  }
+}
+
+/* 4. Brands Section */
+@media (max-width: 900px) {
+  .brands-container {
+    gap: 14px;
+    padding: 10px;
+  }
+  .brand-card {
+    width: 140px;
+    padding: 10px;
+  }
+  .brand-logo {
+    padding: 4px;
+  }
+}
+
+/* 5. Products Section */
+@media (max-width: 900px) {
+  .products {
+    padding: 30px 8px;
+  }
+  .container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .category-card {
+    padding: 12px;
+  }
+  .images img {
+    height: 90px;
+  }
+}
+
+/* 6. Contact Section */
+@media (max-width: 900px) {
+  .contact-container {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .form-card, .map-card {
+    min-width: 180px;
+    padding: 1rem;
+  }
+  .map-card iframe {
+    height: 160px;
+  }
+}
+
+/* 7. Testimonial Section */
+@media (max-width: 900px) {
+  .testimonial-section {
+    padding: 30px 8px;
+  }
+  .testimonial-card {
+    padding: 18px 8px;
+    max-width: 98vw;
+  }
+  .testimonial-card img {
+    width: 50px;
+    height: 50px;
+  }
+  .nav-btn {
+    font-size: 22px;
+    padding: 7px 10px;
+  }
+}
+
+/* 8. Footer & Branches */
+@media (max-width: 900px) {
+  .main-footer {
+    padding: 10px 0;
+  }
+  .branches-contact .container {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .branch-group {
+    margin: 0 0 18px 0;
+    padding: 10px 6px 16px 6px;
+  }
+  .branch-title {
+    font-size: 17px;
+    margin: 18px 0 8px 0;
+  }
+  .branch-grid {
+    gap: 10px;
+  }
+  .branch {
+    min-width: 120px;
+    padding: 8px 6px;
+  }
+}
+
+/* 9. Chatbot */
+@media (max-width: 600px) {
+  #chat-popup {
+    width: 98vw;
+    height: 60vh;
+    bottom: 60px;
+    right: 0;
+  }
+}
+
+/* 10. Section Titles */
+@media (max-width: 900px) {
+  .section-title {
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+    padding-bottom: 6px;
+  }
+  .section-title::after {
+    width: 40px;
+    height: 2px;
+  }
+}
+
+/* HERO FADE SLIDER */
+.hero {
+  margin-top: 80px;
+  height: 70vh;
+  background: #000;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-slider {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* Fill section, balanced, no stretching */
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 1;
+  background: #222;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 3vw; /* Far left */
+  transform: translateY(-50%);
+  z-index: 3;
+  color: #fff;
+  font-size: 2rem;
+  text-align: left;
+  background: rgba(0,0,0,0.35);
+  padding: 18px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  max-width: 480px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero {
+    height: 40vh;
+    margin-top: 60px;
+  }
+  .hero-text {
+    font-size: 1.1rem;
+    padding: 10px 8px;
+    max-width: 90vw;
+    left: 2vw;
+  }
+}
+
+/* HERO SECTION SIDE-BY-SIDE LAYOUT */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 400px;
+  background: #000;
+  margin-top: 80px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-image {
+  flex: 1;
+  height: 100%;
+  width: 0; /* Let flex control width */
+  object-fit: contain;
+  display: block;
+  background: #000;
+  border-radius: 0;
+}
+
+.hero-text {
+  flex: 1;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: right;
+  padding: 0 40px 0 20px;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  position: static;
+  max-width: 480px;
+}
+
+/* Responsive: Stack image above text on small screens */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    height: auto;
+    margin-top: 60px;
+    min-height: 300px;
+  }
+  .hero-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+  }
+  .hero-text {
+    width: 100%;
+    max-width: 100vw;
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 18px 10px;
+  }
+}
